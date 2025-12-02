@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Christmas Reward Chart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Roboto", sans-serif;
+        background: linear-gradient(135deg, #fde8eb, #f7f0d7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+      }
+
+      .chart-container {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 900px;
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        text-align: center;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+        color: #b56a7a;
+      }
+
+      p {
+        color: #555;
+        margin-bottom: 25px;
+      }
+
+      .progress-wrapper {
+        position: relative;
+        margin-bottom: 30px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 8px;
+      }
+
+      .box {
+        background: #f3f3f3;
+        border-radius: 6px;
+        height: 35px;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+      }
+
+      .box.active {
+        background: linear-gradient(135deg, #e87aa4, #e0c97a);
+        color: white;
+        font-weight: 600;
+      }
+
+      .pawn {
+        margin-top: 20px;
+        font-size: 2.2rem;
+      }
+
+      .counter {
+        margin: 15px 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .buttons {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      button {
+        padding: 12px 26px;
+        border-radius: 30px;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        background: linear-gradient(135deg, #cd96aa, #bfae6f);
+        color: white;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .bad {
+        background: linear-gradient(135deg, #c45a5a, #9c4141);
+      }
+
+      .reset {
+        background: linear-gradient(135deg, #777, #444);
+      }
+
+      footer {
+        margin-top: 25px;
+        font-size: 12px;
+        color: #888;
+      }
+
+      @media (max-width: 600px) {
+        .box {
+          height: 28px;
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="chart-container">
+      <h1>🎄 Christmas Reward Chart 🎄</h1>
+      <p>
+        Start at 50. Good behaviour = move up ⭐ Bad behaviour = move down 😬
+        Reach 100 to unlock a Christmas surprise!
+      </p>
+
+      <div class="progress-wrapper">
+        <div class="grid" id="grid"></div>
+
+        <div class="pawn" id="pawn">🎅</div>
+        <div class="counter">Position: <span id="counter">50</span> / 100</div>
+      </div>
+
+      <div class="buttons">
+        <button onclick="moveUp()">✅ Good Choice</button>
+        <button class="bad" onclick="moveDown()">❌ Not So Good</button>
+        <button class="reset" onclick="resetPawn()">🔄 Reset to 50</button>
+      </div>
+
+      <footer>Made with ❤️ for daily kindness & Christmas magic</footer>
+    </div>
+
+    <script>
+      const grid = document.getElementById("grid");
+      const counter = document.getElementById("counter");
+      const pawn = document.getElementById("pawn");
+
+      let position = 50;
+      const total = 100;
+
+      function renderGrid() {
+        grid.innerHTML = "";
+
+        for (let i = 1; i <= total; i++) {
+          const box = document.createElement("div");
+          box.classList.add("box");
+          box.textContent = i;
+
+          if (i === position) {
+            box.classList.add("active");
+          }
+
+          grid.appendChild(box);
+        }
+
+        counter.textContent = position;
+
+        if (position === 100) {
+          pawn.textContent = "🎁";
+        } else if (position >= 75) {
+          pawn.textContent = "🎄";
+        } else if (position >= 50) {
+          pawn.textContent = "🎅";
+        } else if (position >= 25) {
+          pawn.textContent = "⛄";
+        } else {
+          pawn.textContent = "😅";
+        }
+      }
+
+      function moveUp() {
+        if (position < 100) {
+          position++;
+          renderGrid();
+        }
+      }
+
+      function moveDown() {
+        if (position > 1) {
+          position--;
+          renderGrid();
+        }
+      }
+
+      function resetPawn() {
+        position = 50;
+        renderGrid();
+      }
+
+      renderGrid();
+    </script>
+  </body>
+</html>
