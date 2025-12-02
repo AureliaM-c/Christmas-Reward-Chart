@@ -160,7 +160,9 @@
       const counter = document.getElementById("counter");
       const pawn = document.getElementById("pawn");
 
-      let position = 50;
+      let position = localStorage.getItem("pawnPosition")
+        ? Number(localStorage.getItem("pawnPosition"))
+        : 50;
       const total = 100;
 
       function renderGrid() {
